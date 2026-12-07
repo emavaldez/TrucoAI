@@ -6,6 +6,9 @@ export default mergeConfig(
   defineConfig({
     test: {
       environment: 'node',
+      // Algunos tests de UI dibujan partidas enteras (~4-5 s en una máquina cargada): con el default de 5 s
+      // fallaban por timeout de forma intermitente (5 de 9 réplicas de la ablación).
+      testTimeout: 20_000,
       include: ['src/**/*.test.ts', 'training/**/*.test.ts'],
       exclude: ['**/node_modules/**', '**/dist/**', '**/e2e/**', '**/coverage/**'],
       coverage: {
