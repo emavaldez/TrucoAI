@@ -22,7 +22,7 @@ export default tseslint.config(
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
-  // Reglas de arquitectura que antes vivían en prosa (docs/project-context.md).
+  // Reglas de arquitectura (antes en prosa en docs/project-context.md, ahora chequeadas acá).
   {
     files: ['src/**/*.ts'],
     rules: {

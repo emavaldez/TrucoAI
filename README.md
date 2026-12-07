@@ -70,14 +70,13 @@ src/
   main.ts             bootstrap del navegador
 e2e/                  Playwright
 docs/
-  project-context.md  reglas duras para agentes (leer antes de tocar código)
   planning/           GDD, arquitectura y estrategia de testing
   stories/            historias BMAD (una por tarea)
 workflow/             estado del flujo supervisado `wf`
 ```
 
 Reglas duras del motor nuevo: sin DOM, sin timers, sin `Math.random` (se usa `Rng` con semilla), sin mutar el
-estado recibido, y toda acción pasa por `getLegalActions` / `applyAction`. Detalle en `docs/project-context.md`.
+estado recibido, y toda acción pasa por `getLegalActions` / `applyAction`. Las verifican `npm run lint` y `npm test`.
 
 ## Testing y CI
 
@@ -104,10 +103,9 @@ ejecución la maneja `wf`, un flujo supervisado supervisor-worker:
 
 Documentos que mandan (en orden): `docs/planning/gdd.md` (reglas del juego), `docs/planning/architecture.md`
 (tipos y estructura), `docs/planning/test-strategy.md`, `docs/stories/<historia>.md` y
-`docs/planning/audit-2026-09.md` (bugs conocidos con IDs). `docs/legacy/` y `.kanban/` son históricos y no son
-especificación.
+`docs/planning/audit-2026-09.md` (bugs conocidos con IDs).
 
-- Contexto para agentes: [`docs/project-context.md`](docs/project-context.md)
+- Instrucciones para agentes: [`AGENTS.md`](AGENTS.md)
 - Reglas del juego: [`docs/planning/gdd.md`](docs/planning/gdd.md)
 - Arquitectura y ADRs: [`docs/planning/architecture.md`](docs/planning/architecture.md)
 - Estrategia de testing: [`docs/planning/test-strategy.md`](docs/planning/test-strategy.md)
